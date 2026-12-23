@@ -152,9 +152,9 @@ $(BUILD)/arm64e_route_test: tests/arm64e_route_test.cpp src/arm64e/Arm64Route.h 
 
 # The synthesis identity matcher is architecture-neutral string logic, but it
 # belongs to the arm64e display mechanism; build it for the host.
-$(BUILD)/arm64e_synthesize_test: tests/arm64e_synthesize_test.cpp src/arm64e/Synthesize.h
+$(BUILD)/arm64e_synthesize_test: tests/arm64e_synthesize_test.cpp src/arm64e/Synthesize.h sdk/include/graft/ManifestFormat.h
 	@mkdir -p $(BUILD)
-	$(HOSTCXX) -Isrc $< -o $@
+	$(HOSTCXX) -Isrc -Isdk/include $< -o $@
 
 # The donor vtable-disc check re-signs each live slot, so this test runs native
 # arm64e to exercise the real pointer-authentication path, as the fixup test does.
